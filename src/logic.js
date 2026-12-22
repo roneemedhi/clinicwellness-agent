@@ -1,0 +1,3 @@
+export function scoreLead({service,urgency,visit}){let s=0;const t={consult:35,physio:30,skin:30,wellness:20,report:10};s+=t[service]||0;const u={today:40,week:30,month:15,research:0};s+=u[urgency]||0;const v={inperson:25,either:20,tele:15};s+=v[visit]||0;return{score:s,label:s>=75?'Hot':s>=45?'Warm':'Cold',next:s>=75?'Offer earliest appointment slot':s>=45?'Offer appointment this week':'Share service guide, nurture monthly'}}
+export function enquiryCheck(e){return Boolean(e&&e.name&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.email||'')&&e.message)}
+export const SLOTS=['Today 4:00 pm','Today 6:30 pm','Tomorrow 10:00 am','Tomorrow 12:30 pm','Tomorrow 5:00 pm','Day after 11:00 am'];

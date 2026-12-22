@@ -1,0 +1,8 @@
+{
+  "app": "clinicwellness-agent",
+  "status": "ok",
+  "version": "1.0.0",
+  "mode": "simulated-demo-enquiry-only",
+  "agent": "Clinic & Wellness FrontDesk Agent",
+  "proposedUrl": "https://clinicwellness.productbyronee.me"
+}
