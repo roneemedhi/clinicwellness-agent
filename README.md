@@ -20,4 +20,4 @@ Answers service and timing questions, triages urgency safely, and books confirme
 ## Publish (only after Ronee approval)
 Create public repo `roneemedhi/clinicwellness-agent`, push this folder, deploy Cloudflare Workers static assets with the included `wrangler.jsonc` (custom domain `clinicwellness.productbyronee.me`, workers_dev true), verify title, footer, demo, booking and `/health.json` in a fresh tab. Note Cloudflare Pages soft project limit, Workers route preferred.
 
-Footer: © Ronee Medhi · productbyronee.me · LinkedIn
+© Ronee Medhi · [productbyronee.me](https://productbyronee.me) · [LinkedIn](https://www.linkedin.com/in/roneemedhi)
