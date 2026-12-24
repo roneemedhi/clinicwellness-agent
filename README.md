@@ -2,7 +2,9 @@
 
 Answers service and timing questions, triages urgency safely, and books confirmed appointments with reminders.
 
-- Proposed live URL (not published yet): https://clinicwellness.productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://clinicwellness.productbyronee.me/)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
+
 - Proposed repo: `roneemedhi/clinicwellness-agent` (not created yet)
 - Buyer: Clinics, wellness, physio, dermatology and aesthetic practices
 - Pricing: ₹12,999 / 30-day pilot, then ₹16,999/mo
