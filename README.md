@@ -1,23 +1,51 @@
 # Clinic & Wellness FrontDesk Agent
 
-Answers service and timing questions, triages urgency safely, and books confirmed appointments with reminders.
+> FrontDesk AI agent demo for clinic and wellness businesses.
+
+Front desks miss enquiries when staff are busy with patients in the room. This simulated demo shows how an agent could answer service and timing questions, triage urgency safely, and book confirmed appointments with reminders.
 
 🚀 **Live Interactive Demo:** [Launch App](https://clinicwellness.productbyronee.me/)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
-- Proposed repo: `roneemedhi/clinicwellness-agent` (not created yet)
-- Buyer: Clinics, wellness, physio, dermatology and aesthetic practices
-- Pricing: ₹12,999 / 30-day pilot, then ₹16,999/mo
-- Kill criteria: Kill if 30 practice-owner conversations yield fewer than 2 paid pilots, or no-show rate does not improve within 30 days.
-- Status: local simulated demo, enquiry-only, no payments, no live messaging, no hardcoded password. Bookings and enquiries save to browser localStorage only; admin inbox exports JSON and CSV.
+![Clinic and Wellness FrontDesk Agent live demo home screen](docs/preview-desktop.jpg)
 
-## Run locally
-`npm run serve` then open http://localhost:8812
+## Overview
 
-## Test
-`npm test`
+A local simulated demo, enquiry-only. It does not send live messages and takes no payments. Bookings and enquiries in the demo save to browser localStorage only.
 
-## Publish (only after Ronee approval)
-Create public repo `roneemedhi/clinicwellness-agent`, push this folder, deploy Cloudflare Workers static assets with the included `wrangler.jsonc` (custom domain `clinicwellness.productbyronee.me`, workers_dev true), verify title, footer, demo, booking and `/health.json` in a fresh tab. Note Cloudflare Pages soft project limit, Workers route preferred.
+## Who it is for
 
-© Ronee Medhi · [productbyronee.me](https://productbyronee.me) · [LinkedIn](https://www.linkedin.com/in/roneemedhi)
+Clinics, wellness, physio, dermatology and aesthetic practices evaluating a front-desk agent for enquiries and appointments.
+
+## Key Capabilities
+
+- Answer service and timing questions.
+- Triage urgency safely.
+- Book confirmed appointments with reminders in the simulated flow.
+- Save demo bookings and enquiries locally in the browser.
+
+## Tech Stack
+
+Static HTML and JavaScript, with `wrangler.jsonc` for Cloudflare Workers static assets.
+
+## Quickstart
+
+```bash
+npm run serve
+```
+
+Then open http://localhost:8812
+
+Run the tests with:
+
+```bash
+npm test
+```
+
+## Contributing
+
+Issues and pull requests are welcome. Keep changes focused, describe how you tested them, and never commit secrets, API keys or personal information.
+
+## Licence
+
+All rights reserved. No licence file is included in this repository, so please ask before reusing the code.
