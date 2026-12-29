@@ -9,6 +9,8 @@ Front desks miss enquiries when staff are busy with patients in the room. This s
 
 ![Clinic and Wellness FrontDesk Agent live demo home screen](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 A local simulated demo, enquiry-only. It does not send live messages and takes no payments. Bookings and enquiries in the demo save to browser localStorage only.
