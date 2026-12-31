@@ -1,12 +1,14 @@
-import{scoreLead,enquiryCheck,SLOTS}from'./logic.js';
+import{scoreLead,enquiryCheck,SLOTS,clampNumber}from'./logic.js';
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let slot='';$('#slots').innerHTML=SLOTS.map(s=>`<button type="button" class="slot">${s}</button>`).join('');
-document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{slot=b.textContent;document.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b))});
-const KEY='clinicwellnessRecords';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}};
+let slot='';$('#slots').innerHTML=SLOTS.map(s=>`<button type="button" class="slot" aria-pressed="false">${s}</button>`).join('');
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{slot=b.textContent;document.querySelectorAll('.slot').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))})});
+const KEY='clinicwellnessRecords';const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.slice(-50):[]}catch{return[]}};
 const save=r=>{const all=load();all.push(r);localStorage.setItem(KEY,JSON.stringify(all));inbox()};
-$('#go').onclick=()=>{const x=scoreLead({service:$('#f_service').value,urgency:$('#f_urgency').value,visit:$('#f_visit').value});$('#r').textContent=`${x.score}/100 · ${x.label} · ${x.next}`;$('#r').dataset.score=x.score;$('#r').dataset.label=x.label};
+$('#go').onclick=()=>{const x=scoreLead({service:$('#f_service').value,urgency:$('#f_urgency').value,visit:$('#f_visit').value});const rawVol=Number($('#volume').value);const vol=clampNumber(rawVol);$('#r').textContent=`${x.score}/100 · ${x.label} · ${x.next} · Sized for ${vol.toLocaleString('en-IN')} enquiries a month.`+(rawVol!==vol?' Enquiries a month was limited to 0 to 10,00,000 for this demo.':'');$('#r').dataset.score=x.score;$('#r').dataset.label=x.label};
 $('#book').onclick=()=>{const name=$('#leadName').value.trim();if(!name||!slot){$('#bookMsg').textContent='Add lead name and pick a slot first.';return}save({type:'booking',name,phone:$('#leadPhone').value.trim(),slot,score:$('#r').dataset.score||'',label:$('#r').dataset.label||'',agent:'Clinic & Wellness FrontDesk Agent',at:new Date().toISOString()});$('#bookMsg').textContent=`Booked (simulated): ${name}, ${slot}. Reminder queued in demo only.`};
-$('#theme').onclick=()=>document.body.classList.toggle('dark');
+function syncTheme(){const dark=document.documentElement.dataset.theme==='dark';const b=$('#theme');b.textContent=dark?'Light':'Dark';b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')}
+$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';d.style.colorScheme=d.dataset.theme;try{localStorage.setItem('clinicwellness-agent:theme',d.dataset.theme)}catch(e){}syncTheme()};
+syncTheme();
 function inbox(){$('#inbox').innerHTML=load().map(e=>`<p><b>${esc(e.type||'enquiry')}</b> · ${esc(e.name||'')} ${e.slot?'· '+esc(e.slot):''} ${e.score?'· score '+esc(e.score):''}<br>${esc(e.message||e.phone||'')}</p>`).join('')||'<p>No records yet.</p>'}inbox();
 $('#form').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));if(!enquiryCheck(data)){$('#formMsg').textContent='Please add name, a valid email and a message.';return}save({type:'enquiry',...data,agent:'Clinic & Wellness FrontDesk Agent',at:new Date().toISOString()});$('#formMsg').textContent='Enquiry saved locally for this demo. No message was sent.';e.target.reset()};
 const dl=(name,content,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()};

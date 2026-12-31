@@ -1,0 +1,14 @@
+import assert from "node:assert";
+import { scoreLead, clampNumber, enquiryCheck } from "../src/logic.js";
+assert.equal(clampNumber(2000000), 1000000);
+assert.equal(clampNumber(-50), 0);
+assert.equal(clampNumber("nope"), 0);
+assert.equal(clampNumber(Infinity), 0);
+const top = scoreLead({service:"consult",urgency:"today",visit:"inperson"});
+assert.ok(top.score >= 0 && top.score <= 100);
+const junk = scoreLead({});
+assert.equal(junk.score, 0);
+assert.ok(Number.isFinite(junk.score));
+assert.equal(enquiryCheck({ name: "x".repeat(121), email: "a@b.co", message: "hi" }), false);
+assert.equal(enquiryCheck({ name: "A", email: "a@b.co", message: " " }), false);
+console.log("clinicwellness-agent edge tests passed");
